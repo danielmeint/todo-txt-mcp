@@ -8,6 +8,7 @@ from .models.config import TodoMCPConfig
 from .services.todo_service import TodoService
 from .tools.crud_tools import register_crud_tools
 from .tools.list_tools import register_list_tools
+from .tools.sort_tools import register_sort_tools
 
 
 def create_server(
@@ -57,6 +58,7 @@ def create_server(
     # Register all tools
     register_list_tools(mcp, todo_service)
     register_crud_tools(mcp, todo_service)
+    register_sort_tools(mcp, todo_service)
 
     # Add a simple resource for the todo file content
     @mcp.resource("todo://file")

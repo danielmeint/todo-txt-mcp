@@ -104,6 +104,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`sort_todos` Tool**: Sort the todo list by priority (A-Z, unprioritised tasks last, ties broken by creation date; completed tasks last) and persist the new order to the todo.txt file.
+
 ### Planned Features
 - Due date support
 - Recurring todos
