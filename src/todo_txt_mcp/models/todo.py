@@ -62,13 +62,23 @@ class TodoItem(BaseModel):
         # Add the main text
         parts.append(self.text)
 
+        # pytodotxt keeps +project/@context tokens inside the task description,
+        # so when an item is loaded from a file those tags are already part of
+        # the text. Only append tags that are not already present to avoid
+        # duplicating them on every load/save cycle.
+        existing_tokens = set(self.text.split())
+
         # Add projects
         for project in sorted(self.projects):
-            parts.append(f"+{project}")
+            token = f"+{project}"
+            if token not in existing_tokens:
+                parts.append(token)
 
         # Add contexts
         for context in sorted(self.contexts):
-            parts.append(f"@{context}")
+            token = f"@{context}"
+            if token not in existing_tokens:
+                parts.append(token)
 
         return " ".join(parts)
 

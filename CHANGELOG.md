@@ -104,6 +104,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **Duplicate Tags on Save**: `TodoItem.to_todo_txt_line` appended `+project`/`@context` tags even when they were already present in the task text (pytodotxt keeps these tokens inside the description), duplicating them on every load/save cycle. Tags already present in the text are no longer appended a second time.
+
 ### Planned Features
 - Due date support
 - Recurring todos
