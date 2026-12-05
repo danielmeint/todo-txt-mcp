@@ -107,6 +107,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **`sort_todos` Tool**: Sort the todo list by priority (A-Z, unprioritised tasks last, ties broken by creation date; completed tasks last) and persist the new order to the todo.txt file.
 
+### Fixed
+- **Duplicate Tags on Save**: `TodoItem.to_todo_txt_line` appended `+project`/`@context` tags even when they were already present in the task text (pytodotxt keeps these tokens inside the description), duplicating them on every load/save cycle. Tags already present in the text are no longer appended a second time.
+
 ### Planned Features
 - Due date support
 - Recurring todos
