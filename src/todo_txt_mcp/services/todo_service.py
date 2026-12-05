@@ -133,6 +133,32 @@ class TodoService:
 
         return removed
 
+    def sort_todos(self) -> list[TodoItem]:
+        """Sort the todo list by priority and persist the new order.
+
+        Active todos are ordered by priority (A-Z) with unprioritised todos
+        last; ties are broken by creation date (oldest first). Completed todos
+        are placed at the end, preserving their existing order.
+
+        Returns:
+            The reordered list of todo items.
+        """
+        todo_list = self._get_todo_list()
+        todo_list.items.sort(key=self._sort_key)
+        self._save_todo_list()
+        return todo_list.items
+
+    @staticmethod
+    def _sort_key(item: TodoItem) -> tuple[int, str, str]:
+        """Sort key: active todos first, ordered by priority then date."""
+        if item.completed:
+            return (1, "[", "")
+        priority = item.priority or "["
+        creation = (
+            item.creation_date.isoformat() if item.creation_date else "9999-99-99"
+        )
+        return (0, priority, creation)
+
     def search_todos(
         self, query: str, include_completed: bool = False
     ) -> list[TodoItem]:

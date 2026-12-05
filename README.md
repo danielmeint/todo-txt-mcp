@@ -87,6 +87,13 @@ TODO_MCP_MAX_FILE_SIZE=10000000
 | `filter_by_project`  | Filter by project (+tag)         |
 | `filter_by_context`  | Filter by context (@tag)         |
 | `get_statistics`     | Get todo statistics              |
+| `sort_todos`         | Sort todos by priority           |
+
+### Sorting
+
+`sort_todos` reorders your `todo.txt` in place by priority: active tasks first,
+ordered `(A)` -> `(Z)` (unprioritised tasks last, ties broken by creation date,
+oldest first), followed by completed tasks.
 
 ## Todo.txt Format
 
